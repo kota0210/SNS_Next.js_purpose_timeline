@@ -2,9 +2,17 @@
 import { auth } from "@clerk/nextjs/server";
 import Post from "./Post";
 import prisma from "@/lib/client";
-import { fetchPosts } from "@/lib/post/postService";
+import { fetchPosts, type TimelinePurpose } from "@/lib/post/postService";
 
-export default async function PostList({ username }: { username?: string }) {
+type PostListProps = {
+  username?: string;
+  purpose?: string;
+};
+
+const isValidPurpose = (value?: string): value is TimelinePurpose =>
+  value === "WORK" || value === "STUDY" || value === "HOBBY";
+
+export default async function PostList({ username, purpose }: PostListProps) {
   // const posts = [
   //   {
   //     id: 1,
@@ -28,7 +36,11 @@ export default async function PostList({ username }: { username?: string }) {
 
   const { userId } = auth();
 
-  const posts = await fetchPosts(userId, username);
+  const posts = await fetchPosts(
+    userId,
+    username,
+    isValidPurpose(purpose) ? purpose : undefined
+  );
 
   return (
     <div className="space-y-4">

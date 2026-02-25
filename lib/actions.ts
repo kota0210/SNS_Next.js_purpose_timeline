@@ -23,9 +23,13 @@ export async function addPostAction(
     .string()
     .min(1, "ポスト内容を入力してください。")
     .max(140, "140字以内で入力してください。");
+  const PostPurposeSchema = z.enum(["WORK", "STUDY", "HOBBY"], {
+    errorMap: () => ({ message: "目的を選択してください。" }),
+  });
 
   try {
     const postText = PostTextSchema.parse(formData.get("post") as string);
+    const purpose = PostPurposeSchema.parse(formData.get("purpose"));
 
     const { userId } = auth();
 
@@ -39,6 +43,7 @@ export async function addPostAction(
       data: {
         authorId: userId,
         content: postText,
+        purpose,
       },
     });
 

@@ -51,6 +51,15 @@ export default function PostForm({ currentLoginUserData }: LeftSidebarProps) {
           action={formAction}
           className="flex items-center flex-1"
         >
+          <select
+            name="purpose"
+            defaultValue="WORK"
+            className="mr-2 h-10 rounded-full border bg-background px-3 text-sm"
+          >
+            <option value="WORK">仕事</option>
+            <option value="STUDY">学習</option>
+            <option value="HOBBY">趣味</option>
+          </select>
           <Input
             type="text"
             placeholder="What's on your mind?"

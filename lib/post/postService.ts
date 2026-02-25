@@ -1,11 +1,20 @@
 import { unstable_cache } from "next/cache";
 import prisma from "../client";
 
+export type TimelinePurpose = "WORK" | "STUDY" | "HOBBY";
+
 //home timeline
-export async function fetchPosts(userId: string | null, username?: string) {
+export async function fetchPosts(
+  userId: string | null,
+  username?: string,
+  purpose?: TimelinePurpose
+) {
+  const purposeWhere = purpose ? { purpose } : {};
+
   if (username) {
     return await prisma.post.findMany({
       where: {
+        ...purposeWhere,
         author: {
           username: username,
         },
@@ -44,6 +53,7 @@ export async function fetchPosts(userId: string | null, username?: string) {
 
     return await prisma.post.findMany({
       where: {
+        ...purposeWhere,
         authorId: {
           in: ids,
         },

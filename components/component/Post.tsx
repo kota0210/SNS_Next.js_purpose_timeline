@@ -5,6 +5,12 @@ import PostInteraction from "./PostInteraction";
 import Link from "next/link";
 
 export default function Post({ post }: any) {
+  const purposeLabelMap: Record<string, string> = {
+    WORK: "仕事",
+    STUDY: "学習",
+    HOBBY: "趣味",
+  };
+
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4">
       <div className="flex items-center gap-4 mb-4">
@@ -20,6 +26,11 @@ export default function Post({ post }: any) {
         </div>
       </div>
       <div className="space-y-2">
+        {post.purpose && (
+          <span className="inline-flex rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-700">
+            {purposeLabelMap[post.purpose] ?? post.purpose}
+          </span>
+        )}
         <p>{post.content}</p>
       </div>
       <div className="flex items-center justify-between mt-4">

@@ -13,6 +13,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum PostPurpose {
+  WORK
+  STUDY
+  HOBBY
+}
+
 
 model User {
   id            String    @id @default(cuid())
@@ -33,6 +39,7 @@ model User {
 model Post {
   id        String   @id @default(cuid())
   content   String
+  purpose   PostPurpose?
   author    User     @relation(fields: [authorId], references: [id])
   authorId  String
   createdAt DateTime @default(now())
